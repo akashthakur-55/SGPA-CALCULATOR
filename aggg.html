@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SGPA Calculator by "AKASH"</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --success: #06d6a0;
+            --warning: #ff9f1c;
+            --danger: #ef476f;
+            --dark: #2b2d42;
+            --gray: #8d99ae;
+            --light: #edf2f4;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --radius: 14px;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            display:flex;
+            justify-content:center;
+            align-items:flex-start;
+            padding:40px 20px;
+        }
+
+        .container{
+            width:100%;
+            max-width:1100px;
+            background:var(--white);
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:var(--shadow);
+            animation:fadeUp .5s ease;
+        }
+
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        /* HEADER */
+
+        .header{
+            background:linear-gradient(135deg,var(--primary),var(--secondary));
+            padding:40px;
+            text-align:center;
+            color:white;
+        }
+
+        .header h1{
+            font-size:2.5rem;
+            margin-bottom:10px;
+        }
+
+        .header p{
+            opacity:.9;
+            font-weight:300;
+        }
+
+        /* CONTENT */
+
+        .content{
+            padding:40px;
+        }
+
+        .setup-section{
+            display:flex;
+            gap:20px;
+            align-items:end;
+            margin-bottom:35px;
+            flex-wrap:wrap;
+        }
+
+        .input-group{
+            display:flex;
+            flex-direction:column;
+            gap:8px;
+            flex:1;
+        }
+
+        .input-group label{
+            font-weight:600;
+            color:var(--dark);
+        }
+
+        input{
+            padding:14px 16px;
+            border-radius:var(--radius);
+            border:2px solid #e9ecef;
+            font-size:1rem;
+            outline:none;
+            transition:.3s;
+            background:#f8f9fa;
+        }
+
+        input:focus{
+            border-color:var(--primary);
+            background:white;
+            box-shadow:0 0 0 4px rgba(67,97,238,.1);
+        }
+
+        .btn-primary{
+            padding:14px 28px;
+            border:none;
+            border-radius:var(--radius);
+            background:var(--primary);
+            color:white;
+            font-weight:600;
+            cursor:pointer;
+            transition:.3s;
+            font-size:1rem;
+        }
+
+        .btn-primary:hover{
+            background:var(--secondary);
+            transform:translateY(-2px);
+        }
+
+        /* SUBJECTS */
+
+        .subjects-list{
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+
+        .subject-card{
+            background:#f8f9fa;
+            border:1px solid #e9ecef;
+            border-radius:var(--radius);
+            padding:25px;
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 0.8fr 0.8fr;
+            gap:18px;
+            align-items:center;
+            transition:.3s;
+        }
+
+        .subject-card:hover{
+            border-color:var(--primary-light);
+            box-shadow:0 4px 14px rgba(0,0,0,.05);
+        }
+
+        .subject-number{
+            font-size:1.1rem;
+            color:var(--primary);
+            font-weight:700;
+        }
+
+        /* GRADE BADGES */
+
+        .grade-badge{
+            display:inline-block;
+            padding:6px 14px;
+            border-radius:20px;
+            color:white;
+            font-weight:700;
+            text-align:center;
+            min-width:50px;
+        }
+
+        .grade-A-plus{ background:#06d6a0; }
+        .grade-A{ background:#2ec4b6; }
+        .grade-B-plus{ background:#4cc9f0; }
+        .grade-B{ background:#4895ef; }
+        .grade-C-plus{ background:#ff9f1c; }
+        .grade-C{ background:#fb8500; }
+        .grade-F{ background:#ef476f; }
+
+        /* RESULT */
+
+        .result-section{
+            margin-top:40px;
+            display:none;
+        }
+
+        .result-section.active{
+            display:block;
+        }
+
+        .result-table{
+            width:100%;
+            border-collapse:collapse;
+            overflow:hidden;
+            border-radius:var(--radius);
+            box-shadow:0 4px 15px rgba(0,0,0,.05);
+        }
+
+        .result-table thead{
+            background:var(--primary);
+            color:white;
+        }
+
+        .result-table th,
+        .result-table td{
+            padding:16px;
+            text-align:left;
+        }
+
+        .result-table tbody tr{
+            border-bottom:1px solid #e9ecef;
+        }
+
+        .result-table tbody tr:hover{
+            background:#f8f9fa;
+        }
+
+        /* FINAL RESULT */
+
+        .final-result{
+            margin-top:30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .total-credits{
+            font-size:1.3rem;
+            font-weight:700;
+            color:var(--dark);
+        }
+
+        .sgpa-box{
+            background:linear-gradient(135deg,var(--primary),var(--secondary));
+            color:white;
+            padding:25px 50px;
+            border-radius:var(--radius);
+            text-align:center;
+            box-shadow:0 10px 25px rgba(67,97,238,.3);
+        }
+
+        .sgpa-box h3{
+            font-size:1rem;
+            margin-bottom:8px;
+            opacity:.9;
+        }
+
+        .sgpa-value{
+            font-size:3rem;
+            font-weight:800;
+            line-height:1;
+        }
+
+        .hidden{
+            display:none;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px){
+
+            .subject-card{
+                grid-template-columns:1fr;
+            }
+        }
+
+        @media(max-width:600px){
+
+            .header h1{
+                font-size:1.8rem;
+            }
+
+            .content{
+                padding:20px;
+            }
+
+            .setup-section{
+                flex-direction:column;
+                align-items:stretch;
+            }
+
+            .final-result{
+                flex-direction:column;
+            }
+
+            .sgpa-box{
+                width:100%;
+            }
+
+            .result-table{
+                font-size:.9rem;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>SGPA Calculator</h1>
+            <p>GRADE POINT CALCULATOR</p>
+        </div>
+
+        <div class="content">
+
+            <!-- SETUP -->
+
+            <div class="setup-section">
+
+                <div class="input-group">
+                    <label>Enter Number of Subjects</label>
+                    <input type="number" id="numSubjects" placeholder="e.g. 5" min="1">
+                </div>
+
+                <button class="btn-primary" onclick="startCalculator()">
+                    Generate Subjects
+                </button>
+
+            </div>
+
+            <!-- SUBJECT LIST -->
+
+            <div class="subjects-list" id="subjectsList"></div>
+
+            <!-- CALCULATE BUTTON -->
+
+            <div id="calculateBtnContainer" class="hidden" style="margin-top:25px;">
+                <button class="btn-primary" onclick="calculateSGPA()">
+                    Calculate SGPA
+                </button>
+            </div>
+
+            <!-- RESULT -->
+
+            <div class="result-section" id="resultSection">
+
+                <table class="result-table">
+
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Credits</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                            <th>Grade Points</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultBody"></tbody>
+
+                </table>
+
+                <div class="final-result">
+
+                    <div class="total-credits">
+                        Total Credits :
+                        <span id="totalCredits">0</span>
+                    </div>
+
+                    <div class="sgpa-box">
+                        <h3>Your SGPA</h3>
+                        <div class="sgpa-value" id="sgpaValue">
+                            0.00
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Grade Conversion
+
+        function convertMarksToGrade(marks){
+
+            if(marks >= 70) return "A+";
+            else if(marks >= 60) return "A";
+            else if(marks >= 50) return "B+";
+            else if(marks >= 40) return "B";
+            else if(marks >= 30) return "C+";
+            else if(marks >= 20) return "C";
+            else return "F";
+        }
+
+        // Grade Point
+
+        function getGradePoint(marks){
+
+            if(marks >= 70) return 10;
+            else if(marks >= 60) return 9;
+            else if(marks >= 50) return 8;
+            else if(marks >= 40) return 7;
+            else if(marks >= 30) return 6;
+            else if(marks >= 20) return 5;
+            else return 0;
+        }
+
+        // Grade Badge Color
+
+        function getGradeClass(grade){
+
+            switch(grade){
+
+                case "A+":
+                    return "grade-A-plus";
+
+                case "A":
+                    return "grade-A";
+
+                case "B+":
+                    return "grade-B-plus";
+
+                case "B":
+                    return "grade-B";
+
+                case "C+":
+                    return "grade-C-plus";
+
+                case "C":
+                    return "grade-C";
+
+                default:
+                    return "grade-F";
+            }
+        }
+
+        // Generate Subject Cards
+
+        function startCalculator(){
+
+            const numSubjects =
+                parseInt(document.getElementById("numSubjects").value);
+
+            if(!numSubjects || numSubjects <= 0){
+
+                alert("Please enter valid number of subjects");
+                return;
+            }
+
+            const subjectsList =
+                document.getElementById("subjectsList");
+
+            subjectsList.innerHTML = "";
+
+            for(let i = 0; i < numSubjects; i++){
+
+                subjectsList.innerHTML += `
+
+                    <div class="subject-card">
+
+                        <div class="input-group">
+                            <label class="subject-number">
+                                Subject ${i + 1}
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subjectName${i}"
+                                placeholder="Subject Name"
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label>Credits</label>
+
+                            <input
+                                type="number"
+                                id="credits${i}"
+                                placeholder="e.g. 3"
+                                min="1"
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label>Marks (Out of 70)</label>
+
+                            <input
+                                type="number"
+                                id="marks${i}"
+                                placeholder="e.g. 65"
+                                min="0"
+                                max="70"
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label>Grade</label>
+
+                            <span
+                                class="grade-badge"
+                                id="grade${i}"
+                            >
+                                -
+                            </span>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Points</label>
+
+                            <span
+                                id="points${i}"
+                                style="
+                                    font-weight:700;
+                                    font-size:1.2rem;
+                                    color:var(--primary);
+                                "
+                            >
+                                0
+                            </span>
+                        </div>
+
+                    </div>
+                `;
+            }
+
+            document
+                .getElementById("calculateBtnContainer")
+                .classList
+                .remove("hidden");
+
+            // Live Grade Update
+
+            for(let i = 0; i < numSubjects; i++){
+
+                document
+                    .getElementById(`marks${i}`)
+                    .addEventListener("input", function(){
+
+                        const marks =
+                            parseFloat(this.value) || 0;
+
+                        const grade =
+                            convertMarksToGrade(marks);
+
+                        const points =
+                            getGradePoint(marks);
+
+                        const gradeElement =
+                            document.getElementById(`grade${i}`);
+
+                        gradeElement.textContent = grade;
+
+                        gradeElement.className =
+                            `grade-badge ${getGradeClass(grade)}`;
+
+                        document.getElementById(`points${i}`)
+                            .textContent = points;
+                    });
+            }
+        }
+
+        // Calculate SGPA
+
+        function calculateSGPA(){
+
+            const numSubjects =
+                parseInt(document.getElementById("numSubjects").value);
+
+            let totalCredits = 0;
+            let totalGradePoints = 0;
+
+            const resultBody =
+                document.getElementById("resultBody");
+
+            resultBody.innerHTML = "";
+
+            for(let i = 0; i < numSubjects; i++){
+
+                const subjectName =
+                    document.getElementById(`subjectName${i}`).value
+                    || `Subject ${i + 1}`;
+
+                const credits =
+                    parseFloat(document.getElementById(`credits${i}`).value)
+                    || 0;
+
+                const marks =
+                    parseFloat(document.getElementById(`marks${i}`).value)
+                    || 0;
+
+                const grade =
+                    convertMarksToGrade(marks);
+
+                const gradePoint =
+                    getGradePoint(marks);
+
+                const weightedPoints =
+                    credits * gradePoint;
+
+                totalCredits += credits;
+                totalGradePoints += weightedPoints;
+
+                resultBody.innerHTML += `
+                    <tr>
+                        <td>${subjectName}</td>
+                        <td>${credits}</td>
+                        <td>${marks}</td>
+                        <td>${grade}</td>
+                        <td>${gradePoint}</td>
+                    </tr>
+                `;
+            }
+
+            const sgpa =
+                totalCredits > 0
+                ? (totalGradePoints / totalCredits).toFixed(2)
+                : "0.00";
+
+            document.getElementById("totalCredits")
+                .textContent = totalCredits;
+
+            document.getElementById("sgpaValue")
+                .textContent = sgpa;
+
+            document.getElementById("resultSection")
+                .classList.add("active");
+        }
+
+    </script>
+
+</body>
+</html>
